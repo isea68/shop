@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="kor">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body {
+      width: 1024px;
+      height: 3000px;
+    }
+
+    header {
+      /*  display: inline-block;*/
+      float: left;
+      width: 1024px;
+      height: 80px;
+      color: white;
+
+    }
+
+    nav {
+      /*display: inline-block;*/
+      float: left;
+      width: 100%;
+      /*부모의 크기의 퍼센트 */
+      height: 40px;
+      /*  border: solid 1px black;     */
+
+    }
+
+    nav div {
+      height: 40px;
+      float: center;
+      text-align: center;
+      /*  border: dotted 1px black;  */
+      /*  border-bottom-style:dotted;
+            border-bottom-color:lightslategray;
+            border-bottom-width: 1px;*/
+      line-height: 40px;
+    }
+
+    nav div button {
+      margin-right: 20px;
+    }
+
+    header #header_input {
+      text-align: center;
+    }
+
+    header input[type=text] {
+      width: 500px;
+      height: 32px;
+      font-size: 15px;
+      border: solid 1px gray;
+      border-radius: 15px;
+      outline: none;
+      margin-bottom: 10px;
+      background-color: rgb(233, 233, 233);
+    }
+
+    ul {
+      margin: 0px;
+    }
+
+    ul li {
+      display: inline-block;
+      width: 70px;
+      text-align: center;
+      /*inline level만 가운데 정렬*/
+      margin-right: 10px;
+
+    }
+
+    ul li a {
+      text-decoration: none;
+    }
+
+    section ul li {
+      width: 100%;
+    }
+
+    ul li:hover {
+      /* 마우스 커서가 위로 올라 왔을때 액션 */
+      background-color: rgb(100, 237, 212);
+
+    }
+
+    article {
+      float: left;
+      width: 100%;
+      /*border: dotted 1px red;*/
+    }
+
+    section {
+      display: inline-block;
+      width: 90%;
+      /*  border: dotted 1px red;*/
+      margin: 0px auto;
+      margin-left: 50px;
+    }
+
+    footer {
+      float: left;
+      width: 100%;
+      height: 50px;
+      /* border: solid 1px gray;*/
+    }
+
+    #login {
+      float: right;
+      width: 50%;
+      margin-top: 0px;
+    }
+
+    #login table {
+      float: right;
+      margin-top: 0px;
+      padding: 0px;
+      margin-bottom: 5px;
+    }
+
+    footer div {
+      text-align: center;
+    }
+
+    #userinfo {
+      display: inline-block;
+      width: 200px;
+      height: 80px;
+      /*  background-color: aqua;*/
+      top: 65px;
+      left: 850px;
+      position: absolute;
+    }
+
+    table {
+      margin-top: 8px;
+    }
+
+    .table_td {
+      padding-top: 10px;
+    }
+
+    header h1 {
+      font-size: 16px;
+      text-align: center;
+      height: 40px;
+      background-color: gray;
+      padding-top: 10px;
+    }
+
+    header #header_div {
+      text-align: center;
+      width: 100%;
+      display: block;
+      /*  background-color: aqua;*/
+    }
+
+    header #header_div #header_div_input {
+      float: left;
+      width: 75%;
+      text-align: right;
+    }
+
+    header #header_div #header_div_img {
+      float: left;
+      margin-top: 3px;
+    }
+  </style>
+  <style>
+    /*java.html */
+    #section_list_control {
+      width: 100%;
+      text-align: center;
+    }
+  </style>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+    crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <div th:replace="fragment/header :: headerDiv"></div>
+  <article>
+    <section>
+      <div>
+        <div class="card text-center">
+          <div class="card-body">
+
+            <h5 class="card-title">Java / DataBase 기록 남기기</h5>
+          </div>
+        </div>
+      </div>
+      </div>
+      <br>
+      <form class="row g-3" method="post">
+        <div class="col-md-4">
+          <label for="inputState" class="form-label">놀이터 선택 : </label>
+          <span th:text="${boardvo.typeName}" ></span>
+        </div>
+		<div class="col-md-4">
+		          <label for="inputState" class="form-label">작성일 : </label>
+		          <span th:text="${boardvo.indate}" ></span>
+		        </div>
+        <div class="col-md-3">
+          <label for="inputCity" class="form-label">작성자 : </label>
+          <span th:text="${boardvo.userName}" ></span>
+        </div>        
+        <div class="col-12">
+          <label for="inputAddress" class="form-label">제목 : </label>
+		  <span th:text="${boardvo.title}" ></span>
+		</div>	
+        <div class="form-floating">
+			<span th:text="${boardvo.content}" ></span>
+        </div>
+		<div>
+			<hr>
+			<span>첨부파일</span>
+			<table>
+				<tr th:each="filevo : ${boardvo.fileList}">
+					<td>
+						<img th:if="${filevo.saveName != null
+							and (#strings.endsWith(#strings.toLowerCase(filevo.saveName),'jpg')
+							or #strings.endsWith(#strings.toLowerCase(filevo.saveName),'png')
+							or #strings.endsWith(#strings.toLowerCase(filevo.saveName),'gif'))}"
+							th:src="@{/board/file/download(savedName=${filevo.saveName})}" />
+					</td>
+					<td>
+						<a th:href="@{/board/file/download(savedName=${filevo.saveName})}"
+						th:text="${filevo.originalName}"></a>
+						<!-- <span th:text="${filevo.saveName}"></span> -->
+					</td>
+				</tr>
+			</table>
+		</div>
+        <div class="col-12">
+          <button type="button" class="btn btn-primary"
+		  onclick="history.back();"> <!-- history경로를 저장하는 객체
+		                           back() 바로 뒤로 가라. 컨트롤러 안 가요
+							   클라이언트에서만 뒤로 가는 것. 브라우저 기능-->
+		  이전으로</button>
+        </div>
+      </form>
+    </section>
+
+
+  </article>
+
+  <footer>
+    <div>
+      <hr>
+      <p>개발자 : 김티처.. 10분 쉴께요</p>
+    </div>
+  </footer>
+
+
+</body>
+
+</html>

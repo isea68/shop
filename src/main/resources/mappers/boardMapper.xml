@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.kworld.shop.dao.BoardDAO">
+	<resultMap id = "BoardResult" type="com.kworld.shop.vo.BoardVO">
+		<id property="id" column="id"></id>
+		<result property="typeName" column="type_name" />
+		<result property="userName" column="user_name" />
+		<result property="pass" column="pass" />
+		<result property="title" column="title" />
+		<result property="content" column="content" />
+		<result property="indate" column="in_date" />
+	</resultMap>
+	<insert id="insert" parameterType="com.kworld.shop.vo.BoardVO" useGeneratedKeys="true" keyProperty="id">
+	<!-- mysql, maria DB에서만 사용, oracle은 selectkey를 사용함
+	     mysql은 컬럼에 auto_increment 옵션, oracle은 시퀀스 별도 생성 xxx.nextval사용 -->
+		insert into board1 values
+		(default,#{typeName},#{userName},#{pass},#{title},#{content},default);
+	</insert>
+	<select id="selectAll" resultMap="BoardResult">
+		<!-- 당초 resultType="com.kworld.shop.vo.BoardVO" -->
+		select *
+		from board1
+		order by in_date
+		limit ${offset}, #{size}
+	</select>
+	<select id="getBoardById" parameterType="Integer" resultMap="BoardResult">
+		select * from board1 where id=#{id};
+	</select>
+	<select id="getTotalBoardCount" resultType="int">
+		select count(*) from board1
+	</select>
+	<delete id="delete" parameterType="Integer">
+		delete from board1 where id=#{id};
+	</delete>
+	<update id="update" parameterType="com.kworld.shop.vo.BoardVO">
+		update board1 set type_name=#{typeName},
+		user_name=#{userName},
+		pass=#{pass},
+		title=#{pass},
+		content=#{content}
+		where id=#{id};
+	</update>
+	<insert id="insert_attach" parameterType="com.kworld.shop.vo.FileVO">
+		insert into board_attach values (default,#{boardId},#{originalName},#{saveName})
+	</insert>
+	<select id="select_attach" parameterType="Integer" resultType="com.kworld.shop.vo.FileVO">
+		select
+		id,
+		board_id as boardId,
+		original_name as originalName,
+		save_name as saveName
+		from board_attach where board_id=#{id}
+	</select>
+</mapper>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko"> <!-- test-->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body {
+      margin: 0px;
+      width: 1024px;
+    }
+
+    header {
+      /*  display: inline-block;*/
+      float: left;
+      width: 1024px;
+      height: 80px;
+      color: white;
+
+    }
+
+    nav {
+      /*display: inline-block;*/
+      float: left;
+      width: 100%;
+      /*부모의 크기의 퍼센트 */
+      height: 40px;
+      /*  border: solid 1px black;     */
+
+    }
+
+    nav div {
+      height: 40px;
+      float: center;
+      text-align: center;
+      /*  border: dotted 1px black;  */
+      /*  border-bottom-style:dotted;
+            border-bottom-color:lightslategray;
+            border-bottom-width: 1px;*/
+      line-height: 40px;
+    }
+
+    nav div button {
+      margin-right: 20px;
+    }
+
+    header #header_input {
+      text-align: center;
+    }
+
+    header input[type=text] {
+      width: 500px;
+      height: 32px;
+      font-size: 15px;
+      border: solid 1px gray;
+      border-radius: 15px;
+      outline: none;
+      margin-bottom: 10px;
+      background-color: rgb(233, 233, 233);
+    }
+
+    ul {
+      margin: 0px;
+    }
+
+    ul li {
+      display: inline-block;
+      width: 70px;
+      text-align: center;
+      margin-right: 10px;
+
+    }
+
+    ul li a {
+      text-decoration: none;
+    }
+
+    section ul li {
+      width: 100%;
+    }
+
+    ul li:hover {
+      /* 마우스 커서가 위로 올라 왔을때 액션 */
+      background-color: rgb(100, 237, 212);
+
+    }
+
+    article {
+      float: left;
+      width: 100%;
+    /*  border: dotted 1px red;*/
+    }
+
+    section {
+      display: inline-block;
+      width: 100%;
+     /* border: dotted 1px red;*/
+      /* margin: 0px auto;*/
+      box-sizing: border-box;
+
+    }
+
+    footer {
+      float: left;
+      width: 100%;
+      height: 50px;
+      /* border: solid 1px gray;*/
+    }
+
+    #login {
+      float: right;
+      width: 50%;
+      margin-top: 0px;
+    }
+
+    #login table {
+      float: right;
+      margin-top: 0px;
+      padding: 0px;
+      margin-bottom: 5px;
+    }
+
+    footer div {
+      text-align: center;
+    }
+
+    #userinfo {
+      display: inline-block;
+      width: 200px;
+      height: 80px;
+      /*  background-color: aqua;*/
+      top: 65px;
+      left: 850px;
+      position: absolute;
+    }
+
+    table {
+      margin-top: 8px;
+    }
+
+    .table_td {
+      padding-top: 10px;
+    }
+
+    header h1 {
+      font-size: 16px;
+      text-align: center;
+      height: 40px;
+      background-color: gray;
+      padding-top: 10px;
+    }
+
+    header #header_div {
+      text-align: center;
+      width: 100%;
+      display: block;
+      /*  background-color: aqua;*/
+    }
+
+    header #header_div #header_div_input {
+      float: left;
+      width: 75%;
+      text-align: right;
+    }
+
+    header #header_div #header_div_img {
+      float: left;
+      margin-top: 3px;
+    }
+  </style>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+    crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <div th:replace="fragment/header :: headerDiv"></div>
+  <article>
+    <section>
+      <div id="carouselExample" class="carousel slide">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="./img/m1.png" class="d-block w-100" alt="...">
+          </div>
+          <div class="carousel-item">
+            <img src="./img/m2.png" class="d-block w-100" alt="...">
+          </div>
+          <div class="carousel-item">
+            <img src="./img/m3.png" class="d-block w-100" alt="...">
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+        </div>
+    </section>
+  </article>
+  <article>
+    <section>
+      <div class="card-group">
+        <div class="card">
+          <img src="./img/1.png" class="card-img-top" alt="...">
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional
+              content. This content is a little bit longer.</p>
+            <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="./img/2.png" class="card-img-top" alt="...">
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
+            <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="./img/3.png" class="card-img-top" alt="...">
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional
+              content. This card has even longer content than the first to show that equal height action.</p>
+            <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <footer>
+    <div>
+      <hr>
+      <p>개발자 : 김티처.. 10분 쉴께요</p>
+    </div>
+  </footer>
+</body>
+
+</html>
